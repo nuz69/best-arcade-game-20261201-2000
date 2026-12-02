@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nara's Starlight Salvage — an arcade salvage run</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #040714;
+    overflow: hidden;
+  }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Trebuchet MS', Verdana, sans-serif;
+  }
+  #wrap { position: relative; }
+  canvas {
+    display: block;
+    width: min(100vw, calc(100vh * 1280 / 720));
+    height: min(100vh, calc(100vw * 720 / 1280));
+    background: #070b1d;
+    cursor: crosshair;
+    image-rendering: auto;
+  }
+  #hint {
+    position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+    color: #5b6b8f; font-size: 12px; letter-spacing: 0.08em;
+    pointer-events: none; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="hint">WASD MOVE &nbsp;·&nbsp; MOUSE AIM &nbsp;·&nbsp; HOLD CLICK TO FIRE &nbsp;·&nbsp; P PAUSE &nbsp;·&nbsp; M MUTE</div>
+  </div>
+  <script src="src/config.js"></script>
+  <script src="src/random.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/sound.js"></script>
+  <script src="src/world.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/shots.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
